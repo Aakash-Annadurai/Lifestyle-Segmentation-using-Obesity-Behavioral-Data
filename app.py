@@ -115,9 +115,9 @@ def get_clusters():
         margin=dict(l=0, r=0, b=0, t=30),
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font=dict(color="white")
+        font=dict(color="black")
     )
-    return fig.to_json()
+    return jsonify(json.loads(fig.to_json()))
 
 if __name__ == '__main__':
     app.run(debug=True)

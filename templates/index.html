@@ -3,151 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lifestyle Segmentation | Cluster AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Lifestyle Segmentation Analysis</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
-    </div>
-
-    <nav>
-        <div class="logo">
-            <i data-lucide="layers"></i>
-            <span>SegmentAI</span>
-        </div>
+    <header class="navbar">
+        <div class="logo">Lifestyle Clustering Project</div>
         <div class="nav-links">
-            <a href="#analyze">Analyze</a>
-            <a href="#viz">Visualization</a>
-            <a href="https://github.com" target="_blank" class="github-btn"><i data-lucide="github"></i> GitHub</a>
+            <a href="https://github.com/Aakash-Annadurai/Lifestyle-Segmentation-using-Obesity-Behavioral-Data" target="_blank">View on GitHub</a>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <header class="hero">
-            <h1>Discover Your <span>Lifestyle Segment</span></h1>
-            <p>Using Unsupervised Machine Learning to understand health behaviors and patterns.</p>
-        </header>
+    <main class="container">
+        <section class="intro">
+            <h1>Lifestyle Behavioral Segmentation</h1>
+            <p>This tool utilizes K-Means clustering and Principal Component Analysis (PCA) to categorize lifestyle patterns based on dietary and physical activity habits.</p>
+        </section>
 
-        <section id="analyze" class="prediction-section">
-            <div class="card glass-card">
-                <div class="card-header">
-                    <h2>Lifestyle Analysis</h2>
-                    <p>Enter your habits to find your behavioral cluster.</p>
-                </div>
-                
-                <form id="prediction-form">
-                    <div class="form-grid">
-                        <div class="input-group">
-                            <label><i data-lucide="utensils"></i> High Calorie Food (FAVC)</label>
-                            <select name="FAVC" required>
-                                <option value="no">No</option>
-                                <option value="yes">Yes</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label><i data-lucide="salad"></i> Veggie Consumption (FCVC)</label>
-                            <input type="range" name="FCVC" min="1" max="3" step="1" value="2">
-                            <div class="range-labels"><span>Low</span><span>Mid</span><span>High</span></div>
-                        </div>
-                        <div class="input-group">
-                            <label><i data-lucide="clock"></i> Meals per Day (NCP)</label>
-                            <input type="number" name="NCP" min="1" max="4" value="3" step="0.1">
-                        </div>
-                        <div class="input-group">
-                            <label><i data-lucide="cookie"></i> Snacking (CAEC)</label>
-                            <select name="CAEC" required>
-                                <option value="no">Never</option>
-                                <option value="Sometimes">Sometimes</option>
-                                <option value="Frequently">Frequently</option>
-                                <option value="Always">Always</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label><i data-lucide="droplet"></i> Water Intake (CH2O)</label>
-                            <input type="range" name="CH2O" min="1" max="3" step="1" value="2">
-                            <div class="range-labels"><span>1L</span><span>2L</span><span>3L+</span></div>
-                        </div>
-                        <div class="input-group">
-                            <label><i data-lucide="activity"></i> Physical Activity (FAF)</label>
-                            <input type="range" name="FAF" min="0" max="3" step="1" value="1">
-                            <div class="range-labels"><span>None</span><span>Low</span><span>Med</span><span>High</span></div>
-                        </div>
-                        <div class="input-group">
-                            <label><i data-lucide="monitor"></i> Screen Time (TUE)</label>
-                            <input type="range" name="TUE" min="0" max="2" step="1" value="1">
-                            <div class="range-labels"><span>Low</span><span>Med</span><span>High</span></div>
-                        </div>
-                        <div class="input-group">
-                            <label><i data-lucide="wine"></i> Alcohol (CALC)</label>
-                            <select name="CALC" required>
-                                <option value="no">Never</option>
-                                <option value="Sometimes">Sometimes</option>
-                                <option value="Frequently">Frequently</option>
-                            </select>
-                        </div>
-                        <div class="input-group full-width">
-                            <label><i data-lucide="bus"></i> Transport Mode (MTRANS)</label>
-                            <select name="MTRANS" required>
-                                <option value="Public_Transportation">Public Transportation</option>
-                                <option value="Walking">Walking</option>
-                                <option value="Automobile">Automobile</option>
-                                <option value="Motorbike">Motorbike</option>
-                                <option value="Bike">Bike</option>
-                            </select>
-                        </div>
+        <div class="dashboard">
+            <section class="panel input-panel">
+                <h2>Subject Analysis Form</h2>
+                <form id="prediction-form" class="standard-form">
+                    <div class="form-group">
+                        <label>Frequent High Calorie Food (FAVC)</label>
+                        <select name="FAVC" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
                     </div>
-                    
-                    <button type="submit" class="submit-btn">
-                        Analyze Lifestyle <i data-lucide="sparkles"></i>
-                    </button>
+                    <div class="form-group">
+                        <label>Vegetable Consumption (FCVC: 1-3)</label>
+                        <input type="number" name="FCVC" min="1" max="3" step="1" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Main Meals (NCP)</label>
+                        <input type="number" name="NCP" min="1" max="4" value="3" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Consumption of Food Between Meals (CAEC)</label>
+                        <select name="CAEC" required>
+                            <option value="no">No</option>
+                            <option value="Sometimes">Sometimes</option>
+                            <option value="Frequently">Frequently</option>
+                            <option value="Always">Always</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Daily Water Intake (CH2O: 1-3 liters)</label>
+                        <input type="number" name="CH2O" min="1" max="3" step="1" value="2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Physical Activity Frequency (FAF: 0-3 days/week)</label>
+                        <input type="number" name="FAF" min="0" max="3" step="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time Using Technology Devices (TUE: 0-2 hours)</label>
+                        <input type="number" name="TUE" min="0" max="2" step="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alcohol Consumption (CALC)</label>
+                        <select name="CALC" required>
+                            <option value="no">No</option>
+                            <option value="Sometimes">Sometimes</option>
+                            <option value="Frequently">Frequently</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Transportation (MTRANS)</label>
+                        <select name="MTRANS" required>
+                            <option value="Public_Transportation">Public Transportation</option>
+                            <option value="Walking">Walking</option>
+                            <option value="Automobile">Automobile</option>
+                            <option value="Motorbike">Motorbike</option>
+                            <option value="Bike">Bike</option>
+                        </select>
+                    </div>
+                    <div class="form-actions full-width">
+                        <button type="submit" class="btn-primary">Run Analysis</button>
+                    </div>
                 </form>
-            </div>
 
-            <div id="result-card" class="card glass-card result-card hidden">
-                <div class="result-content">
-                    <div class="cluster-badge" id="cluster-name">Healthy Lifestyle</div>
-                    <h3>Your Segment Identified</h3>
-                    <p id="cluster-desc">You show strong dietary habits and high physical activity level.</p>
-                    <div class="result-stats">
-                        <div class="stat">
-                            <span class="stat-label">Segment ID</span>
-                            <span class="stat-value" id="cluster-id">#1</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-label">Confidence</span>
-                            <span class="stat-value">High</span>
-                        </div>
-                    </div>
+                <div id="result-card" class="result-box hidden">
+                    <h3>Analysis Result</h3>
+                    <p><strong>Assigned Cluster:</strong> <span id="cluster-name"></span> (ID: <span id="cluster-id"></span>)</p>
+                    <p id="cluster-desc" class="cluster-description"></p>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <section id="viz" class="viz-section">
-            <div class="section-header">
-                <h2>Cluster Visualization</h2>
-                <p>3D PCA projection of the behavioral data space.</p>
-            </div>
-            <div id="cluster-plot" class="viz-container">
-                <div class="loader"></div>
-            </div>
-        </section>
+            <section class="panel viz-panel">
+                <h2>Cluster Visualization (PCA 3D)</h2>
+                <div id="cluster-plot" class="plot-container">
+                    <p>Loading visualization...</p>
+                </div>
+            </section>
+        </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Lifestyle Clustering Project. Powered by unsupervised Learning.</p>
+    <footer class="site-footer">
+        <p>Data Source: Estimation of Obesity Levels Based on Eating Habits and Physical Condition.</p>
     </footer>
 
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-    <script>
-        lucide.createIcons();
-    </script>
 </body>
 </html>
